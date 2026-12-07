@@ -6,7 +6,7 @@ import net.blay09.mods.unbreakables.api.client.BreakHintRenderer;
 import net.blay09.mods.unbreakables.rules.hint.CooldownHint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -25,7 +25,7 @@ public class CooldownHintRenderer implements BreakHintRenderer<CooldownHint> {
             final var textWidth = font.width(component);
             final var x = window.getGuiScaledWidth() / 2 - 8 - textWidth / 2;
             final var y = window.getGuiScaledHeight() / 2 - 8 + 16;
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, 16, 16, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, 16, 16, 256, 256);
             guiGraphics.text(font, component, x + 16 + 4, y + 8 - font.lineHeight / 2 + 1, 0xFFFFFFFF);
             hint.setTicksPassed(hint.getTicksPassed() + partialTicks);
         }

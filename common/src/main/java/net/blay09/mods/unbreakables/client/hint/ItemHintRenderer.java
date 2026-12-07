@@ -7,7 +7,7 @@ import net.blay09.mods.unbreakables.rules.hint.ItemHint;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -24,7 +24,7 @@ public class ItemHintRenderer implements BreakHintRenderer<ItemHint> {
         final var textWidth = font.width(component);
         final var x = window.getGuiScaledWidth() / 2 - 8 - textWidth / 2;
         final var y = window.getGuiScaledHeight() / 2 - 8 + 16;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 48, 0, 16, 16, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 48, 0, 16, 16, 256, 256);
         final var poseStack = guiGraphics.pose();
         poseStack.pushMatrix();
         poseStack.translate(x + 5, y + 7);
@@ -33,7 +33,7 @@ public class ItemHintRenderer implements BreakHintRenderer<ItemHint> {
         poseStack.popMatrix();
         if (!canAfford) {
             poseStack.pushMatrix();
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 64, 0, 16, 16, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 64, 0, 16, 16, 256, 256);
             poseStack.popMatrix();
         }
         guiGraphics.text(font, component, x + 16 + 4, y + 8 - font.lineHeight / 2 + 1, 0xFFFFFFFF);
